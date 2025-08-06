@@ -1,0 +1,226 @@
+# 検索クエリ例集
+
+## 基本的な検索パターン
+
+### 1. 所属機関による基本検索
+```cql
+dc.contributor any "大阪公立大学"
+```
+**用途**: 大阪公立大学の全ての論文を検索
+
+### 2. 複数部門指定検索
+```cql
+dc.contributor any "大阪公立大学" AND 
+(dc.contributor any "血液内科学" OR 
+ dc.contributor any "医療情報学" OR 
+ dc.contributor any "臨床検査医学")
+```
+**用途**: 特定部門の論文に絞り込み
+
+### 3. 期間指定検索
+```cql
+dc.contributor any "大阪公立大学" AND 
+prism.publicationDate within "2020 2024"
+```
+**用途**: 過去5年間の論文を検索
+
+### 4. 年度別検索
+```cql
+dc.contributor any "大阪公立大学" AND 
+prism.publicationDate within "2023 2023"
+```
+**用途**: 特定年度の年次報告用
+
+## 部門別検索パターン
+
+### 血液内科学
+```cql
+dc.contributor any "大阪公立大学" AND 
+dc.contributor any "血液内科" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 医療情報学
+```cql
+dc.contributor any "大阪公立大学" AND 
+(dc.contributor any "医療情報" OR dc.contributor any "情報学") AND
+prism.publicationDate within "2020 2024"
+```
+
+### 臨床検査医学
+```cql
+dc.contributor any "大阪公立大学" AND 
+dc.contributor any "臨床検査" AND
+prism.publicationDate within "2020 2024"
+```
+
+## 高度な検索パターン
+
+### 1. 特定著者の論文検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.creator any "田中" AND
+prism.publicationDate >= "2020"
+```
+
+### 2. キーワード指定検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.subject any "白血病" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 3. 雑誌名指定検索
+```cql
+dc.contributor any "大阪公立大学" AND
+prism.publicationName any "血液" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 4. 複合条件検索
+```cql
+dc.contributor any "大阪公立大学" AND
+(dc.contributor any "血液内科" OR dc.contributor any "医療情報学") AND
+prism.publicationDate within "2022 2024" AND
+dc.title any "治療"
+```
+
+## 統計・分析向け検索
+
+### 1. 年度別業績集計用
+```cql
+dc.contributor any "大阪公立大学" AND
+prism.publicationDate within "[開始年] [終了年]"
+```
+
+### 2. Impact Factor雑誌の検索
+```cql
+dc.contributor any "大阪公立大学" AND
+prism.publicationName any "New England Journal" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 3. 国際共同研究の検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.contributor any "University" AND
+prism.publicationDate within "2020 2024"
+```
+
+## 特殊用途の検索
+
+### 1. レビュー論文の検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.title any "review" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 2. 症例報告の検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.title any "症例" AND
+prism.publicationDate within "2020 2024"
+```
+
+### 3. 臨床研究の検索
+```cql
+dc.contributor any "大阪公立大学" AND
+dc.title any "臨床" AND
+prism.publicationDate within "2020 2024"
+```
+
+## トラブルシューティング用検索
+
+### 1. 最小限の検索（テスト用）
+```cql
+dc.contributor any "大阪公立大学"
+```
+
+### 2. 少量データ検索（動作確認用）
+```cql
+dc.contributor any "大阪公立大学" AND
+prism.publicationDate within "2024 2024"
+```
+
+### 3. 特定レコードの検索
+```cql
+dc.identifier exact "PMID:12345678"
+```
+
+## 検索最適化のヒント
+
+### 1. 効率的な検索順序
+1. 所属機関で絞り込み
+2. 期間で絞り込み
+3. 部門で絞り込み
+4. 詳細条件を追加
+
+### 2. パフォーマンス向上
+- 期間を適切に制限する
+- 最大取得件数を調整する
+- 段階的に条件を追加する
+
+### 3. 検索精度の向上
+- 機関名の表記揺れを考慮
+- 部門名の正式名称を確認
+- 著者名の読み方を考慮
+
+## 実装時の注意事項
+
+### 1. エスケープ処理
+特殊文字が含まれる場合のエスケープ処理:
+```vba
+Function EscapeQuery(text As String) As String
+    Dim result As String
+    result = Replace(text, """", "\""")
+    result = Replace(result, "\", "\\")
+    EscapeQuery = result
+End Function
+```
+
+### 2. 動的クエリ構築
+```vba
+Function BuildDynamicQuery(institution As String, departments() As String, startYear As String, endYear As String) As String
+    Dim query As String
+    Dim i As Long
+    
+    ' 基本条件
+    query = "dc.contributor any """ & institution & """"
+    
+    ' 部門条件
+    If UBound(departments) >= 0 Then
+        query = query & " AND ("
+        For i = 0 To UBound(departments)
+            If i > 0 Then query = query & " OR "
+            query = query & "dc.contributor any """ & departments(i) & """"
+        Next i
+        query = query & ")"
+    End If
+    
+    ' 期間条件
+    If startYear <> "" And endYear <> "" Then
+        query = query & " AND prism.publicationDate within """ & startYear & " " & endYear & """"
+    End If
+    
+    BuildDynamicQuery = query
+End Function
+```
+
+### 3. 検索結果の検証
+```vba
+Function ValidateSearchResults(results() As PaperRecord) As Boolean
+    Dim i As Long
+    Dim validCount As Long
+    
+    validCount = 0
+    For i = 0 To UBound(results)
+        If results(i).Title <> "" And results(i).Authors <> "" Then
+            validCount = validCount + 1
+        End If
+    Next i
+    
+    ' 有効なレコードが80%以上の場合OK
+    ValidateSearchResults = (validCount / (UBound(results) + 1)) >= 0.8
+End Function
+```
