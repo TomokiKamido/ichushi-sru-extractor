@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/">
+    <srw:version>1.2</srw:version>
+    <srw:numberOfRecords>3</srw:numberOfRecords>
+    <srw:records>
+        <srw:record>
+            <srw:recordSchema>oai_dc</srw:recordSchema>
+            <srw:recordPacking>xml</srw:recordPacking>
+            <srw:recordData>
+                <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                          xmlns:dc="http://purl.org/dc/elements/1.1/"
+                          xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
+                    <dc:title>急性心筋梗塞における早期診断の重要性</dc:title>
+                    <dc:creator>田中 太郎</dc:creator>
+                    <dc:creator>佐藤 花子</dc:creator>
+                    <dc:creator>鈴木 一郎</dc:creator>
+                    <dc:subject>心筋梗塞</dc:subject>
+                    <dc:subject>早期診断</dc:subject>
+                    <dc:subject>循環器疾患</dc:subject>
+                    <dc:date>2023</dc:date>
+                    <dc:publisher>日本循環器学会誌</dc:publisher>
+                    <dc:identifier>doi:10.1000/example123</dc:identifier>
+                    <dc:identifier>pmid:12345678</dc:identifier>
+                    <dc:language>ja</dc:language>
+                    <dc:type>journal article</dc:type>
+                    <prism:volume>112</prism:volume>
+                    <prism:number>3</prism:number>
+                    <prism:startingPage>123</prism:startingPage>
+                    <prism:endingPage>130</prism:endingPage>
+                </oai_dc:dc>
+            </srw:recordData>
+        </srw:record>
+        <srw:record>
+            <srw:recordSchema>oai_dc</srw:recordSchema>
+            <srw:recordPacking>xml</srw:recordPacking>
+            <srw:recordData>
+                <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                          xmlns:dc="http://purl.org/dc/elements/1.1/"
+                          xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
+                    <dc:title>糖尿病患者における心血管リスク管理</dc:title>
+                    <dc:creator>山田 次郎</dc:creator>
+                    <dc:creator>田中 太郎</dc:creator>
+                    <dc:subject>糖尿病</dc:subject>
+                    <dc:subject>心血管疾患</dc:subject>
+                    <dc:subject>リスク管理</dc:subject>
+                    <dc:date>2023</dc:date>
+                    <dc:publisher>日本糖尿病学会誌</dc:publisher>
+                    <dc:identifier>doi:10.1000/example456</dc:identifier>
+                    <dc:language>ja</dc:language>
+                    <dc:type>journal article</dc:type>
+                    <prism:volume>66</prism:volume>
+                    <prism:number>8</prism:number>
+                    <prism:startingPage>456</prism:startingPage>
+                    <prism:endingPage>463</prism:endingPage>
+                </oai_dc:dc>
+            </srw:recordData>
+        </srw:record>
+        <srw:record>
+            <srw:recordSchema>oai_dc</srw:recordSchema>
+            <srw:recordPacking>xml</srw:recordPacking>
+            <srw:recordData>
+                <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                          xmlns:dc="http://purl.org/dc/elements/1.1/"
+                          xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
+                    <dc:title>新型コロナウイルス感染症と心筋炎の関連</dc:title>
+                    <dc:creator>佐藤 花子</dc:creator>
+                    <dc:creator>高橋 三郎</dc:creator>
+                    <dc:subject>COVID-19</dc:subject>
+                    <dc:subject>心筋炎</dc:subject>
+                    <dc:subject>ウイルス感染</dc:subject>
+                    <dc:date>2023</dc:date>
+                    <dc:publisher>日本感染症学会誌</dc:publisher>
+                    <dc:identifier>doi:10.1000/example789</dc:identifier>
+                    <dc:identifier>pmid:87654321</dc:identifier>
+                    <dc:language>ja</dc:language>
+                    <dc:type>journal article</dc:type>
+                    <prism:volume>97</prism:volume>
+                    <prism:number>2</prism:number>
+                    <prism:startingPage>89</prism:startingPage>
+                    <prism:endingPage>96</prism:endingPage>
+                </oai_dc:dc>
+            </srw:recordData>
+        </srw:record>
+    </srw:records>
+</srw:searchRetrieveResponse>
